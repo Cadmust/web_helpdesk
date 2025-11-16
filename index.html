@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helpdesk - Support Center</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span class="brand-name">Helpdesk</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#tickets" class="nav-link">My Tickets</a>
+                <a href="#submit" class="nav-link">Submit Ticket</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section active">
+        <div class="container">
+            <div class="hero">
+                <h1 class="hero-title">How can we help you today?</h1>
+                <p class="hero-subtitle">Get support from our team or browse existing tickets</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="navigateTo('submit')">Submit a Ticket</button>
+                    <button class="btn btn-secondary" onclick="navigateTo('tickets')">View Tickets</button>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                        </svg>
+                    </div>
+                    <h3>Fast Response</h3>
+                    <p>Quick turnaround on all support requests</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>We're here whenever you need us</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </div>
+                    <h3>Secure</h3>
+                    <p>Your data is safe and protected</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Submit Ticket Section -->
+    <section id="submit" class="section">
+        <div class="container">
+            <div class="form-header">
+                <h2>Submit a Support Ticket</h2>
+                <p>Fill out the form below and we'll get back to you as soon as possible</p>
+            </div>
+
+            <form id="ticketForm" class="ticket-form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" required placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required placeholder="your.email@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="priority">Priority</label>
+                    <select id="priority" required>
+                        <option value="">Select priority</option>
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                        <option value="urgent">Urgent</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" required placeholder="Brief description of the issue">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" rows="6" required placeholder="Please provide detailed information about your issue"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Submit Ticket</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Tickets Section -->
+    <section id="tickets" class="section">
+        <div class="container">
+            <div class="form-header">
+                <h2>Support Tickets</h2>
+                <p>View and track all your support requests</p>
+            </div>
+
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="open">Open</button>
+                    <button class="filter-btn" data-filter="in-progress">In Progress</button>
+                    <button class="filter-btn" data-filter="resolved">Resolved</button>
+                </div>
+            </div>
+
+            <div id="ticketList" class="ticket-list">
+                <div class="empty-state">
+                    <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 11H3v2h6v-2zm4-4H3v2h10V7zm4 8H3v2h14v-2zM3 3h18v2H3V3z"></path>
+                    </svg>
+                    <h3>No tickets yet</h3>
+                    <p>Submit your first support ticket to get started</p>
+                    <button class="btn btn-primary" onclick="navigateTo('submit')">Submit Ticket</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Helpdesk. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
